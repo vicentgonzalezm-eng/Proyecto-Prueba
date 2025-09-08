@@ -1,0 +1,44 @@
+<div class="form-container">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <h2>{{ id ? 'Actualizar Producto' : 'Crear Producto' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()"> 
+    <!-- Nombre -->
+    <label for="nombre">Nombre:</label>
+    <input id="nombre" formControlName="nombre" type="text" />
+    <div *ngIf="form.get('nombre')?.touched && form.get('nombre')?.invalid">
+      <small class="error">El nombre es obligatorio.</small>
+    </div>
+
+    <!-- Descripción -->
+    <label for="descripcion">Descripción:</label>
+    <input id="descripcion" formControlName="descripcion" type="text" />
+
+    <!-- Precio -->
+    <label for="precio">Precio:</label>
+    <input id="precio" formControlName="precio" type="number" />
+    <div *ngIf="form.get('precio')?.touched && form.get('precio')?.invalid">
+      <small *ngIf="form.get('precio')?.errors?.['required']" class="error">El precio es obligatorio.</small>
+      <small *ngIf="form.get('precio')?.errors?.['min']" class="error">El precio no puede ser negativo.</small>
+    </div>
+
+    <!-- Stock -->
+    <label for="stock">Stock:</label>
+    <input id="stock" formControlName="stock" type="number" />
+    <div *ngIf="form.get('stock')?.touched && form.get('stock')?.invalid">
+      <small *ngIf="form.get('stock')?.errors?.['required']" class="error">El stock es obligatorio.</small>
+      <small *ngIf="form.get('stock')?.errors?.['min']" class="error">El stock no puede ser negativo.</small>
+    </div>
+
+    <!-- Imagen -->
+    <label for="imagen">Imagen:</label>
+    <input type="file" (change)="onFileChange($event)" />
+
+    <!-- Botones -->
+    <div class="form-buttons">
+      <button type="submit">{{ id ? 'Actualizar' : 'Crear' }}</button>
+      <button type="button" (click)="volver()">Cancelar</button>
+    </div>
+  </form>
+</div>

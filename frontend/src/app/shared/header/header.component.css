@@ -1,0 +1,527 @@
+/* === HEADER GENERAL === */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(30, 30, 30, 0.95);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: white;
+  padding: 1rem 5%;
+  position: sticky;
+  top: 0;
+  font-family: 'DM Sans', sans-serif;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(100, 181, 246, 0.15);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* === LOGO === */
+.logo {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fff;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.logo:hover {
+  color: transparent;
+  background: linear-gradient(135deg, #64b5f6 0%, #2196F3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  text-shadow: 0 2px 12px rgba(100, 181, 246, 0.35);
+}
+
+/* === NAV LINKS === */
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links > a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-links > a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: #64b5f6;
+  transition: width 0.3s ease;
+}
+
+.nav-links > a:hover::after {
+  width: 100%;
+}
+
+.nav-links > a:hover {
+  color: #fff;
+}
+
+/* === CUENTA - VERSIÓN CORREGIDA === */
+.account-menu-container {
+  position: relative;
+  display: inline-block; /* Añadido para contener el menú */
+}
+
+.account-icon {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 40px;
+  transition: all 0.3s ease;
+}
+
+.account-icon i {
+  font-size: 1.4rem;
+}
+
+.account-icon:hover {
+  background: rgba(100, 181, 246, 0.1);
+  color: #64b5f6;
+}
+
+.account-menu {
+  position: absolute;
+  top: 100%; /* Cambiado de 110% a 100% */
+  right: 0;
+  background: rgba(40, 40, 40, 0.98);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(100, 181, 246, 0.15);
+  min-width: 250px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  border-radius: 10px;
+  padding: 0;
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px); /* Reducido el desplazamiento */
+  transition: all 0.2s ease;
+  margin-top: 8px; /* Espacio entre el botón y el menú */
+}
+
+/* Mostrar menú */
+.account-menu-container:hover .account-menu,
+.account-menu-container.active .account-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Header del menú */
+.account-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.account-menu-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+}
+
+.close-account {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: all 0.2s ease;
+  padding: 4px;
+  line-height: 1;
+}
+
+.close-account:hover {
+  color: #64b5f6;
+  transform: rotate(90deg);
+}
+
+/* Items del menú */
+.account-menu a {
+  display: block;
+  padding: 12px 16px;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.account-menu a:hover {
+  background: rgba(100, 181, 246, 0.1);
+  color: #64b5f6;
+}
+
+/* Sección de usuario logueado */
+.logged-in-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-info {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.user-info h4 {
+  margin: 0 0 4px 0;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.user-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+/* === CARRITO === */
+.carrito-container {
+  position: relative;
+}
+
+.carrito-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 40px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.carrito-btn:hover {
+  background: rgba(100, 181, 246, 0.1);
+  color: #64b5f6;
+}
+
+.carrito-contador {
+  background: #64b5f6;
+  color: #fff;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: bold;
+  position: absolute;
+  top: -6px;
+  right: -6px;
+}
+
+/* RESUMEN DEL CARRITO */
+.carrito-resumen {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background: rgba(40, 40, 40, 0.98);
+  border: 1px solid rgba(100, 181, 246, 0.15);
+  backdrop-filter: blur(10px);
+  width: 350px;
+  border-radius: 10px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s ease;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.carrito-container:hover .carrito-resumen,
+.carrito-container.active .carrito-resumen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.carrito-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid rgba(100, 181, 246, 0.1);
+  color: #fff;
+}
+
+.close-carrito {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.2s ease;
+}
+
+.close-carrito:hover {
+  color: #64b5f6;
+}
+
+.carrito-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.empty-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 0;
+  color: #777;
+}
+
+.empty-cart i {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #64b5f6;
+}
+
+.carrito-footer {
+  padding: 1rem;
+  border-top: 1px solid rgba(100, 181, 246, 0.1);
+  color: #fff;
+}
+
+.total {
+  font-weight: bold;
+  margin-bottom: 1rem;
+  text-align: right;
+}
+
+.total-usd {
+  font-size: 0.85rem;
+  color: #bbb;
+  font-weight: normal;
+}
+
+.btn-ir-carrito {
+  width: 100%;
+  padding: 0.8rem;
+  background: linear-gradient(135deg, #2196F3 0%, #1976D2 100%);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-ir-carrito:hover {
+  background: linear-gradient(135deg, #1976D2 0%, #2196F3 100%);
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+/* === ITEMS === */
+.carrito-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.carrito-item:hover {
+  background: rgba(100, 181, 246, 0.05);
+}
+
+.item-imagen {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-right: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-nombre {
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+
+.item-detalles {
+  font-size: 0.9rem;
+  color: #bbb;
+}
+
+.precio-usd {
+  font-size: 0.8rem;
+  color: #999;
+}
+
+/* === MEDIA QUERIES - RESPONSIVE HEADER === */
+@media (max-width: 1200px) {
+  .navbar {
+    padding: 1rem 3%;
+  }
+  
+  .nav-links {
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 992px) {
+  .logo {
+    font-size: 1.8rem;
+  }
+  
+  .nav-links > a {
+    font-size: 1rem;
+  }
+  
+  .account-icon span,
+  .carrito-btn span {
+    display: none;
+  }
+  
+  .account-icon,
+  .carrito-btn {
+    padding: 0.5rem;
+  }
+  
+  .account-icon i,
+  .carrito-btn i {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 0.8rem 5%;
+    position: relative;
+  }
+  
+  .logo {
+    order: 1;
+    font-size: 1.7rem;
+    margin-right: auto;
+  }
+  
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    gap: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 0.5rem;
+  }
+  
+  .nav-links > a {
+    padding: 0.5rem 0;
+    font-size: 0.95rem;
+  }
+  
+  .account-menu-container,
+  .carrito-container {
+    order: 2;
+  }
+  
+  .account-menu,
+  .carrito-resumen {
+    width: 100vw;
+    right: -5%;
+    left: -5%;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+  
+  .account-menu {
+    top: 100%;
+  }
+  
+  .carrito-resumen {
+    top: 100%;
+    max-height: 50vh;
+  }
+}
+
+@media (max-width: 576px) {
+  .logo {
+    font-size: 1.5rem;
+  }
+  
+  .nav-links > a {
+    font-size: 0.9rem;
+  }
+  
+  .account-icon i,
+  .carrito-btn i {
+    font-size: 1.2rem;
+  }
+  
+  .carrito-contador {
+    width: 18px;
+    height: 18px;
+    font-size: 0.7rem;
+    top: -4px;
+    right: -4px;
+  }
+}
+
+.link-usuarios fa-icon {
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.link-usuarios fa-icon,
+.link-productos fa-icon {
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+
+/* Estilos adicionales para mejor comportamiento */
+@media (hover: none) {
+  .account-menu-container:hover .account-menu,
+  .carrito-container:hover .carrito-resumen {
+    opacity: 0;
+    visibility: hidden;
+  }
+  
+  .account-menu-container.active .account-menu,
+  .carrito-container.active .carrito-resumen {
+    opacity: 1;
+    visibility: visible;
+  }
+}

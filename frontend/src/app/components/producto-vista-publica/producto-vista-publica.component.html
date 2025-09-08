@@ -1,0 +1,135 @@
+<div class="container">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Banner de Bienvenida -->
+  <div class="banner-bienvenida">
+    <div class="banner-content">
+      <h1>Bienvenido a FERREMAS</h1>
+      <p class="banner-subtitle">Todo lo que necesitas para tus proyectos en un solo lugar</p>
+    </div>
+  </div>
+
+  <!-- Encabezado Mejorado -->
+  <div class="encabezado-productos">
+    <h2 class="titulo-productos">
+      <span class="titulo-texto">Nuestros Productos Disponibles</span>
+    </h2>
+    <p class="subtitulo-productos">Encuentra las mejores herramientas y materiales para tus proyectos</p>
+  </div>
+
+  <!-- Indicador de tipo de cambio -->
+  <div class="tipo-cambio-container">
+    <div *ngIf="loadingTipoCambio" class="loading-indicator">
+      <i class="fas fa-spinner fa-spin"></i> Cargando tipo de cambio...
+    </div>
+    
+    <div *ngIf="errorTipoCambio" class="error-message">
+      <i class="fas fa-exclamation-triangle"></i> No se pudo cargar el tipo de cambio
+    </div>
+    
+    <div *ngIf="tipoCambio !== null && !errorTipoCambio" class="tipo-cambio-info">
+      <i class="fas fa-exchange-alt"></i> 1 USD = {{ tipoCambio | number:'1.2-2' }} CLP
+    </div>
+  </div>
+
+  <!-- Loading productos -->
+  <div *ngIf="loadingProductos" class="loading-products">
+    <i class="fas fa-spinner fa-spin"></i> Cargando productos...
+  </div>
+
+  <!-- Error productos -->
+  <div *ngIf="errorProductos" class="error-products">
+    <i class="fas fa-exclamation-triangle"></i> Error al cargar los productos
+  </div>
+<!-- Buscador productos -->
+<input
+  type="text"
+  [(ngModel)]="busqueda"
+  placeholder="Buscar producto..."
+  style="width:100%;margin-bottom:1rem;padding:0.5rem;border-radius:6px;border:1px solid #444;background:#222;color:#fff;"
+/>
+
+<ul *ngIf="busqueda.trim().length > 0">
+  <li *ngFor="let p of productosFiltrados" style="margin-bottom:1rem;display:flex;align-items:center;">
+    <img
+      *ngIf="p.imagen"
+      [src]="p.imagen"
+      alt="{{ p.nombre }}"
+      style="width:60px;height:60px;object-fit:cover;margin-right:1rem;border-radius:8px;"
+    />
+    <div>
+      <strong>{{ p.nombre }}</strong><br />
+      <span>Precio: ${{ formatearPrecio(p.precio) }}</span><br />
+      <span *ngIf="p.descripcion">{{ p.descripcion }}</span>
+    </div>
+  </li>
+</ul>
+  <!-- Grid de productos -->
+  <div class="grid-productos" *ngIf="!loadingProductos && !errorProductos">
+    <div class="card-producto" *ngFor="let p of productos">
+      <!-- Badge para productos con stock bajo -->
+      <div class="card-badge stock-bajo" *ngIf="p.stock <= 5 && p.stock > 0">
+        <i class="fas fa-exclamation-circle"></i> Últimas {{p.stock}} unidades
+      </div>
+
+      <!-- Imagen del producto -->
+      <div class="card-imagen-container">
+        <img *ngIf="p.imagen" [src]="p.imagen" alt="{{ p.nombre }}" class="card-imagen" />
+        <div *ngIf="!p.imagen" class="card-imagen-placeholder">
+          <i class="fas fa-image"></i>
+        </div>
+      </div>
+
+      <div class="card-contenido">
+        <!-- Nombre del producto -->
+        <h3 class="card-titulo">{{ p.nombre }}</h3>
+
+        <!-- Precios -->
+        <div class="card-precio">
+          <span class="precio-actual">
+            <i class="fas fa-tag"></i> ${{ formatearPrecio(p.precio) }} CLP
+          </span>
+          <span class="precio-usd" *ngIf="tipoCambio">
+            <i class="fas fa-dollar-sign"></i> {{ clpToUsd(p.precio) }} USD
+          </span>
+        </div>
+
+        <!-- Stock -->
+
+        <div class="card-stock" [class.agotado]="p.stock - getCantidadEnCarrito(p.id) === 0">
+          <i class="fas fa-box-open"></i>
+
+          <span *ngIf="(p.stock - getCantidadEnCarrito(p.id)) > 5">
+            Disponible ({{ p.stock - getCantidadEnCarrito(p.id) }} unidades)
+          </span>
+
+          <span *ngIf="(p.stock - getCantidadEnCarrito(p.id)) <= 5 && (p.stock - getCantidadEnCarrito(p.id)) > 0">
+            Últimas {{ p.stock - getCantidadEnCarrito(p.id) }} unidades
+          </span>
+
+          <span *ngIf="(p.stock - getCantidadEnCarrito(p.id)) === 0">
+            Agotado
+          </span>
+        </div>
+        <!-- Selector de cantidad y botón -->
+        <div class="card-acciones">
+          <div class="cantidad-selector" *ngIf="p.stock > 0">
+            <button class="cantidad-btn" (click)="decrementarCantidad(p)" [disabled]="cantidades[p.id] <= 1">
+              <i class="fas fa-minus"></i>
+            </button>
+            <input type="number" [(ngModel)]="cantidades[p.id]" min="1" [max]="p.stock" 
+                  class="cantidad-input" (change)="validarCantidad(p)" />
+            <button class="cantidad-btn" (click)="incrementarCantidad(p)" [disabled]="cantidades[p.id] >= p.stock">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
+
+          <button class="card-btn" (click)="agregarAlCarrito(p)" [disabled]="p.stock === 0">
+            <i class="fas fa-cart-plus"></i>
+            {{ p.stock === 0 ? 'Agotado' : 'Añadir al carrito' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
