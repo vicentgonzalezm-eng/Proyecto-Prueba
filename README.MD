@@ -1,4 +1,4 @@
-falta poco.
+usar git clone para pasar esto a visual studio y ejecutar los sigueintos comandos en las carpetas correspondientes entrando con cd a cada una:
 
 BACKEND:
 pip install django
